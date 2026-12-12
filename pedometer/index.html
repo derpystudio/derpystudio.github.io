@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小綠人計步器 Step Counter Widget</title>
+<meta name="description" content="桌面上會陪你走路的計步 widget。Step counter widget with a walking buddy on your home screen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f5f2,#0f1411);--card:light-dark(#fff,#151b17);--ink:light-dark(#14201a,#e8f0eb);--muted:light-dark(#5b6b62,#9db0a5);--g:light-dark(#128a49,#2ee07e)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Noto Sans TC","Noto Sans JP",sans-serif}
+main{max-width:680px;margin:0 auto;padding:56px 24px}
+.mark{width:88px;height:88px;border-radius:22px;background:#1FC46A;display:grid;place-items:center}
+h1{font-size:34px;line-height:1.2;margin:20px 0 4px}
+.sub{color:var(--muted);margin:0 0 28px}
+section{background:var(--card);border-radius:20px;padding:20px 22px;margin:0 0 14px}
+h2{font-size:18px;margin:0 0 4px}
+p{margin:0}
+a{color:var(--g)}
+footer{margin-top:36px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<div class="mark" aria-hidden="true"><svg width="52" height="66" viewBox="0 0 7 11" fill="#052E16"><g id="w"></g></svg></div>
+<h1>小綠人計步器</h1>
+<p class="sub">Step Counter Widget・歩数計ウィジェット</p>
+<section><h2>桌面上陪你走路</h2><p>放一個 widget 到桌面，小綠人會跟著你一起走，步數在背景自動更新，不用打開 App。</p></section>
+<section lang="en"><h2>A walking buddy on your home screen</h2><p>Add the widget and a little walker steps along with you. Your count updates in the background, no need to open the app.</p></section>
+<section lang="ja"><h2>ホーム画面で、いっしょに歩こう</h2><p>ウィジェットを置くと、歩く人がいっしょに歩きます。歩数はバックグラウンドで更新され、アプリを開く必要はありません。</p></section>
+<footer>
+<a href="privacy.html">隱私權政策 Privacy Policy プライバシーポリシー</a><br>
+聯絡 Contact：<a href="mailto:hsuderpy@gmail.com">hsuderpy@gmail.com</a>・<a href="../">Derpy Studio</a>
+</footer>
+</main>
+<script>{
+const rows=["..##...","..##...","...#...","..###..",".#.#.#.","#..#..#","...#...","..#.#..",".#...#.","#.....#","......."];
+document.getElementById('w').innerHTML=rows.flatMap((r,y)=>[...r].map((c,x)=>c==='#'?`<circle cx="${x+.5}" cy="${y+.5}" r=".43"/>`:'')).join('');
+}</script>
+</body>
+</html>
