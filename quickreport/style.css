@@ -35,10 +35,12 @@ a { color: var(--link); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--line); outline-offset: 3px; border-radius: 4px; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 
-/* 紅白相間的路緣，當段落分隔 */
+/* 路中央的黃色虛線，當段落分隔 */
 .curb {
-  height: 14px;
-  background: repeating-linear-gradient(90deg, var(--curb) 0 56px, var(--plate) 56px 112px);
+  height: 34px;
+  background:
+    repeating-linear-gradient(90deg, var(--line) 0 64px, transparent 64px 128px) center / 100% 6px no-repeat,
+    var(--asphalt);
 }
 
 /* 頂端 */
