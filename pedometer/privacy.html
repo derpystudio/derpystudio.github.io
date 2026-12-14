@@ -1,134 +1,197 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小綠人計步器 隱私權政策</title>
-<meta name="description" content="小綠人計步器（Step Counter Widget／歩数計ウィジェット）隱私權政策"><meta name="x" content="Privacy policy for the Step Counter Widget (小綠人計步器) Android app, in Traditional Chinese, English and Japanese. A calm single-column document explaining what step data is read, that it stays on the phone, how ads and purchases work, and how to contact the developer.">
+<title>小綠人計步器 隱私權政策 Privacy Policy</title>
+<meta name="description" content="小綠人計步器（Step Counter Widget／歩数計ウィジェット）隱私權政策。Privacy policy for Step Counter Widget.">
+<meta name="theme-color" content="#CFF3DF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231FC46A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, trustworthy memo. IDEA: a printed app leaflet. PICTURE: the LED walker mark.
-   COLOUR: white page, near-black ink, the app's logo green as the one accent. TYPE: Noto Sans TC. LAYOUT: one reading column. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1411);--ink:light-dark(#14201a,#e8f0eb);--muted:light-dark(#5b6b62,#9db0a5);--line:light-dark(#e3ebe6,#243029);--g:light-dark(#128a49,#2ee07e);--logo:#1FC46A}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Noto Sans",system-ui,sans-serif;overflow-x:clip}
-main{max-width:680px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,20px) 64px}
-h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:16px 0 4px;text-wrap:balance}
-h2{font-size:20px;margin:40px 0 8px}
-p{margin:0 0 14px}
-.sub{color:var(--muted);font-size:15px;margin:0}
-.lang{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
-.lang a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
-.lang a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-hr{border:0;border-top:1px solid var(--line);margin:48px 0}
-a{color:var(--g)}
-.mark{width:72px;height:72px;border-radius:18px;background:var(--logo);display:grid;place-items:center}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--mint:#CFF3DF;--mint-deep:#9EE6C0;--paper:#F7F8F4;--ink:#14221A;--muted:#4E5D54;--green:#1FC46A;--green-ink:#0B6B37;
+  --round:"Huninn","Zen Maru Gothic","Noto Sans TC",system-ui,sans-serif;--body:"Noto Sans TC","Noto Sans",system-ui,sans-serif}
+html[data-lang=ja]{--round:"Zen Maru Gothic",system-ui,sans-serif;--body:"Zen Maru Gothic",system-ui,sans-serif}
+html[data-lang=en]{--round:"M PLUS Rounded 1c",system-ui,sans-serif;--body:"M PLUS Rounded 1c",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:84px}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 17px/1.8 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--green-ink)}
+:focus-visible{outline:3px solid var(--green-ink);outline-offset:3px;border-radius:6px}
+html[data-lang=zh] .doc:not([lang|=zh]),html[data-lang=en] .doc:not([lang|=en]),html[data-lang=ja] .doc:not([lang|=ja]),
+html[data-lang=zh] .top [lang]:not([lang|=zh]),html[data-lang=zh] footer [lang]:not([lang|=zh]),html[data-lang=en] .top [lang]:not([lang|=en]),html[data-lang=en] footer [lang]:not([lang|=en]),html[data-lang=ja] .top [lang]:not([lang|=ja]),html[data-lang=ja] footer [lang]:not([lang|=ja]){display:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--mint) 92%,transparent);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 18px/1 var(--round);white-space:nowrap}
+.brand canvas{width:36px;height:36px;border-radius:10px;background:var(--green)}
+.langs{margin-left:auto;display:flex;gap:4px;background:#fff9;border-radius:999px;padding:4px}
+.langs button{all:unset;cursor:pointer;min-width:44px;min-height:36px;padding:0 12px;display:grid;place-items:center;border-radius:999px;font:500 15px/1 var(--body);color:var(--muted);white-space:nowrap}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.head{background:var(--mint);padding:clamp(36px,6vw,64px) 0 clamp(28px,4vw,40px)}
+h1{font:400 clamp(32px,5vw,52px)/1.2 var(--round);margin:0 0 8px;text-wrap:balance}
+html[data-lang=en] h1,html[data-lang=ja] h1{font-weight:800}
+.meta{color:var(--muted);font-size:15px;margin:0 0 28px}
+.summary{background:#fff;border-radius:24px;padding:22px 26px;max-width:680px}
+.summary .st{font:400 19px/1.4 var(--round);margin:0 0 10px}
+html[data-lang=en] .summary .st,html[data-lang=ja] .summary .st{font-weight:800}
+.summary ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.summary li{position:relative;padding-left:24px;line-height:1.55}
+.summary li::before{content:"";position:absolute;left:4px;top:.72em;width:10px;height:10px;border-radius:50%;background:var(--green)}
+.body{display:grid;grid-template-columns:220px minmax(0,680px);gap:48px;padding-top:40px;padding-bottom:72px}
+.toc{position:sticky;top:88px;align-self:start;font-size:15px}
+.toc p{margin:0 0 8px;color:var(--muted);font-weight:500}
+.toc ol{margin:0;padding:0;list-style:none;border-left:2px dotted var(--mint-deep)}
+.toc a{display:block;padding:6px 0 6px 14px;color:var(--ink);text-decoration:none;line-height:1.4}
+.toc a:hover{color:var(--green-ink)}
+article h2{font:400 23px/1.35 var(--round);margin:40px 0 10px}
+html[data-lang=en] article h2,html[data-lang=ja] article h2{font-weight:800}
+article h2:first-child{margin-top:0}
+article p{margin:0 0 14px;max-width:36em;text-wrap:pretty}
+footer{background:var(--mint);padding:36px 0 44px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:820px){.body{grid-template-columns:1fr;gap:24px} .toc{position:static}}
+@media (max-width:420px){.brand span{display:none} .langs button{padding:0 9px;font-size:14px;min-width:40px} .summary{padding:18px 20px}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><canvas id="mark" width="72" height="72" aria-hidden="true"></canvas><span lang="zh-Hant">小綠人計步器</span><span lang="en">Step Counter Widget</span><span lang="ja">歩数計ウィジェット</span></a>
+  <nav class="langs" aria-label="Language"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">EN</button><button type="button" data-set="ja">日本語</button></nav>
+</div></header>
 <main>
-<div class="mark" aria-hidden="true"><svg width="44" height="56" viewBox="0 0 7 11" fill="#052E16"><g id="w"></g></svg></div>
-<h1 id="zh">小綠人計步器 隱私權政策</h1>
-<p class="sub">英文名稱：Step Counter Widget・最後更新：2026 年 12 月 12 日</p>
-<nav class="lang" aria-label="語言 Language"><a href="#zh">中文</a><a href="#en">English</a><a href="#ja">日本語</a></nav>
-
-<h2>讀取哪些資料</h2>
+<div class="doc" lang="zh-Hant" id="zh">
+  <div class="head"><div class="wrap">
+    <h1>小綠人計步器 隱私權政策</h1>
+    <p class="meta">英文名稱：Step Counter Widget・最後更新：2026 年 12 月 12 日</p>
+    <div class="summary"><h2 class="st">先講重點</h2><ul><li>步數、身高、體重只存在你的手機，不會上傳。</li><li>沒有帳號，我們也沒有自己的伺服器。</li><li>免費版有 Google AdMob 廣告，健康資料不會拿去給廣告用。</li></ul></div>
+  </div></div>
+  <div class="wrap body">
+    <nav class="toc" aria-label="目錄"><p>目錄</p><ol><li><a href="#zh-1">讀取哪些資料</a></li><li><a href="#zh-2">資料存在哪裡</a></li><li><a href="#zh-3">廣告</a></li><li><a href="#zh-4">購買 Plus</a></li><li><a href="#zh-5">意見回饋</a></li><li><a href="#zh-6">你的選擇</a></li><li><a href="#zh-7">兒童</a></li><li><a href="#zh-8">聯絡我們</a></li></ol></nav>
+    <article><h2 id="zh-1">讀取哪些資料</h2>
 <p>小綠人計步器從 Health Connect 讀取你的步數，用來顯示今天的步數、歷史紀錄、距離、活動時間和走路多燒的熱量。背景讀取只用來更新桌面 widget。</p>
 <p>打開「即時計步」時，App 會讀手機的計步感應器（需要「體能活動」權限），讓數字在走路時即時跳動。</p>
 
-<h2>資料存在哪裡</h2>
+<h2 id="zh-2">資料存在哪裡</h2>
 <p>你的步數、身高、體重、年齡和性別只存在你的手機。小綠人計步器沒有帳號，不會把這些資料上傳到我們的伺服器，也不會分享給任何人。</p>
 
-<h2>廣告</h2>
+<h2 id="zh-3">廣告</h2>
 <p>免費版會顯示 Google AdMob 的廣告。AdMob 可能會收集廣告 ID、IP 位址推估的大略位置和裝置資訊，用來顯示和衡量廣告；需要徵求同意的地區（例如歐洲經濟區、英國）會先詢問你，並可在 App 的「設定 → 廣告隱私權選項」改選擇。你也可以在手機的廣告設定裡重設或刪除廣告 ID。詳情見 <a href="https://policies.google.com/technologies/partner-sites">Google 如何使用合作網站和應用程式的資料</a>。</p>
 <p>你的步數和其他健康資料不會用在廣告上，也不會提供給廣告商。訂閱或買斷 Plus 後不會再顯示廣告。</p>
 
-<h2>購買 Plus</h2>
+<h2 id="zh-4">購買 Plus</h2>
 <p>訂閱和買斷由 Google Play 處理。我們拿不到你的付款資料，只會知道你有沒有 Plus。</p>
 
-<h2>意見回饋</h2>
+<h2 id="zh-5">意見回饋</h2>
 <p>你從 App 寄意見回饋時，信裡會附上手機型號、Android 版本和 App 版本，方便找問題。這封信只用來回覆你，不會拿去做別的用途。</p>
 
-<h2>你的選擇</h2>
+<h2 id="zh-6">你的選擇</h2>
 <p>你隨時可以在 Health Connect 設定裡取消權限、在手機設定裡關掉體能活動權限。移除 App 時，它存在手機的資料會一起刪除。</p>
 
-<h2>兒童</h2>
+<h2 id="zh-7">兒童</h2>
 <p>本 App 不是為 13 歲以下兒童設計，也不會刻意收集兒童的資料。</p>
 
-<h2>聯絡我們</h2>
-<p>有問題請寫信到 hsuderpy@gmail.com（<a href="mailto:hsuderpy@gmail.com">寄信</a>）。政策有修改時會更新本頁和上方日期。</p>
-
-<hr>
-
-<h1 id="en" lang="en">Step Counter Widget Privacy Policy</h1>
-<div lang="en">
-<p class="sub">Chinese name: 小綠人計步器 · Last updated: December 12, 2026</p>
-
-<h2>What we read</h2>
+<h2 id="zh-8">聯絡我們</h2>
+<p>有問題請寫信到 hsuderpy@gmail.com（<a href="mailto:hsuderpy@gmail.com">寄信</a>）。政策有修改時會更新本頁和上方日期。</p></article>
+  </div>
+</div>
+<div class="doc" lang="en" id="en">
+  <div class="head"><div class="wrap">
+    <h1>Step Counter Widget Privacy Policy</h1>
+    <p class="meta">Chinese name: 小綠人計步器 · Last updated: December 12, 2026</p>
+    <div class="summary"><h2 class="st">The short version</h2><ul><li>Your steps, height and weight stay on your phone and are never uploaded.</li><li>There is no account, and we run no servers of our own.</li><li>The free version shows Google AdMob ads. Your health data is never used for ads.</li></ul></div>
+  </div></div>
+  <div class="wrap body">
+    <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#en-1">What we read</a></li><li><a href="#en-2">Where it is stored</a></li><li><a href="#en-3">Ads</a></li><li><a href="#en-4">Plus purchases</a></li><li><a href="#en-5">Feedback</a></li><li><a href="#en-6">Your choices</a></li><li><a href="#en-7">Children</a></li><li><a href="#en-8">Contact</a></li></ol></nav>
+    <article><h2 id="en-1">What we read</h2>
 <p>Step Counter Widget reads your step count from Health Connect to show today's steps, your history, distance, active time and calories burned walking. Background access is only used to update the home screen widget.</p>
 <p>With live step counting on, the app also reads your phone's step sensor (Physical activity permission) so the number updates as you walk.</p>
 
-<h2>Where it is stored</h2>
+<h2 id="en-2">Where it is stored</h2>
 <p>Your steps, height, weight, age and sex stay on your phone. The app has no account and never uploads this data to our servers or shares it with anyone.</p>
 
-<h2>Ads</h2>
+<h2 id="en-3">Ads</h2>
 <p>The free version shows ads from Google AdMob. AdMob may collect your advertising ID, approximate location based on your IP address, and device information to show and measure ads. Where consent is required (for example in the EEA and UK) you will be asked first, and you can change your choice in Settings → Ad privacy options. You can also reset or delete your advertising ID in your phone's ad settings. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites or apps that use its services</a>.</p>
 <p>Your steps and other health data are never used for advertising or shared with advertisers. Ads are removed once you have Plus.</p>
 
-<h2>Plus purchases</h2>
+<h2 id="en-4">Plus purchases</h2>
 <p>Subscriptions and the lifetime purchase are handled by Google Play. We never see your payment details; we only learn whether you have Plus.</p>
 
-<h2>Feedback</h2>
+<h2 id="en-5">Feedback</h2>
 <p>When you send feedback from the app, the email includes your phone model, Android version and app version to help find problems. It is only used to reply to you.</p>
 
-<h2>Your choices</h2>
+<h2 id="en-6">Your choices</h2>
 <p>You can remove access at any time in Health Connect settings, and turn off the Physical activity permission in your phone's settings. Uninstalling the app deletes everything it stored on your phone.</p>
 
-<h2>Children</h2>
+<h2 id="en-7">Children</h2>
 <p>The app is not directed at children under 13 and does not knowingly collect their data.</p>
 
-<h2>Contact</h2>
+<h2 id="en-8">Contact</h2>
 <p>Questions? Email hsuderpy@gmail.com (<a href="mailto:hsuderpy@gmail.com">send email</a>). If this policy changes, this page and the date above will be updated.</p>
+</div></article>
+  </div>
 </div>
-
-<hr>
-
-<h1 id="ja" lang="ja">歩数計ウィジェット プライバシーポリシー</h1>
-<div lang="ja">
-<p class="sub">英語名：Step Counter Widget・最終更新：2026年12月12日</p>
-
-<h2>読み取るデータ</h2>
+<div class="doc" lang="ja" id="ja">
+  <div class="head"><div class="wrap">
+    <h1>歩数計ウィジェット プライバシーポリシー</h1>
+    <p class="meta">英語名：Step Counter Widget・最終更新：2026年12月12日</p>
+    <div class="summary"><h2 class="st">かんたんに言うと</h2><ul><li>歩数・身長・体重はスマホの中だけに保存され、アップロードされません。</li><li>アカウントはなく、独自のサーバーもありません。</li><li>無料版には Google AdMob の広告が表示されます。健康データが広告に使われることはありません。</li></ul></div>
+  </div></div>
+  <div class="wrap body">
+    <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#ja-1">読み取るデータ</a></li><li><a href="#ja-2">保存場所</a></li><li><a href="#ja-3">広告</a></li><li><a href="#ja-4">Plus の購入</a></li><li><a href="#ja-5">フィードバック</a></li><li><a href="#ja-6">選択できること</a></li><li><a href="#ja-7">お子さまについて</a></li><li><a href="#ja-8">お問い合わせ</a></li></ol></nav>
+    <article><h2 id="ja-1">読み取るデータ</h2>
 <p>歩数計ウィジェットは、今日の歩数、履歴、距離、活動時間、歩いて消費したカロリーを表示するために、ヘルスコネクトから歩数を読み取ります。バックグラウンドでの読み取りは、ホーム画面のウィジェットを更新するためだけに使います。</p>
 <p>「リアルタイム計測」をオンにすると、歩いている間に数字が更新されるよう、スマホの歩数センサー（「身体活動」の権限）も読み取ります。</p>
 
-<h2>保存場所</h2>
+<h2 id="ja-2">保存場所</h2>
 <p>歩数、身長、体重、年齢、性別はお使いのスマホの中だけに保存されます。アカウントはなく、これらのデータを私たちのサーバーに送ったり、他人と共有したりすることはありません。</p>
 
-<h2>広告</h2>
+<h2 id="ja-3">広告</h2>
 <p>無料版では Google AdMob の広告を表示します。AdMob は広告の表示と測定のために、広告 ID、IP アドレスから推定したおおまかな位置、端末情報を収集することがあります。同意が必要な地域（欧州経済領域、英国など）では先に確認し、アプリの「設定 → 広告のプライバシー設定」で変更できます。広告 ID はスマホの広告設定でリセット・削除できます。詳しくは <a href="https://policies.google.com/technologies/partner-sites">Google によるパートナーのサイトやアプリからの情報の使用</a> をご覧ください。</p>
 <p>歩数などの健康データを広告に使ったり、広告主に提供したりすることはありません。Plus を購入すると広告は表示されなくなります。</p>
 
-<h2>Plus の購入</h2>
+<h2 id="ja-4">Plus の購入</h2>
 <p>サブスクリプションと買い切りの購入は Google Play が処理します。私たちが支払い情報を受け取ることはなく、Plus をお持ちかどうかだけがわかります。</p>
 
-<h2>フィードバック</h2>
+<h2 id="ja-5">フィードバック</h2>
 <p>アプリからフィードバックを送ると、問題を調べるためにスマホの機種、Android のバージョン、アプリのバージョンがメールに含まれます。返信のためだけに使います。</p>
 
-<h2>選択できること</h2>
+<h2 id="ja-6">選択できること</h2>
 <p>ヘルスコネクトの設定でいつでもアクセスを取り消せます。「身体活動」の権限はスマホの設定でオフにできます。アプリをアンインストールすると、スマホに保存したデータはすべて削除されます。</p>
 
-<h2>お子さまについて</h2>
+<h2 id="ja-7">お子さまについて</h2>
 <p>本アプリは 13 歳未満のお子さま向けではなく、お子さまのデータを意図的に収集することはありません。</p>
 
-<h2>お問い合わせ</h2>
+<h2 id="ja-8">お問い合わせ</h2>
 <p>ご質問は hsuderpy@gmail.com（<a href="mailto:hsuderpy@gmail.com">メールを送る</a>）までお送りください。ポリシーを変更した場合は、このページと上記の日付を更新します。</p>
+</div></article>
+  </div>
 </div>
 </main>
-<script>{
-const rows=["..##...","..##...","...#...","..###..",".#.#.#.","#..#..#","...#...","..#.#..",".#...#.","#.....#","......."];
-const g=document.getElementById('w');
-g.innerHTML=rows.flatMap((r,y)=>[...r].map((c,x)=>c==='#'?`<circle cx="${x+.5}" cy="${y+.5}" r=".43"/>`:'')).join('');
-}</script>
+<footer><div class="wrap">
+  <a href="./"><span lang="zh-Hant">回到小綠人計步器</span><span lang="en">Back to Step Counter Widget</span><span lang="ja">歩数計ウィジェットへ</span></a>
+  <a href="mailto:hsuderpy@gmail.com">hsuderpy@gmail.com</a>
+  <a href="../">Derpy Studio</a>
+</div></footer>
+<script>
+(() => {
+  const L=['zh','en','ja'], HL={zh:'zh-Hant',en:'en',ja:'ja'};
+  const st={get(){try{return localStorage.getItem('lang')}catch(e){return null}},set(v){try{localStorage.setItem('lang',v)}catch(e){}}};
+  const q=new URLSearchParams(location.search).get('lang'), h=location.hash.slice(1,3), nav=(navigator.language||'zh').slice(0,2);
+  let lang=L.includes(q)?q:L.includes(h)?h:(st.get()||(L.includes(nav)?nav:'en')); if(!L.includes(lang)) lang='zh';
+  function apply(l){ st.set(l); document.documentElement.dataset.lang=l; document.documentElement.lang=HL[l];
+    document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l))); }
+  document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{apply(b.dataset.set); scrollTo(0,0);}));
+  // 舊連結 #zh、#en、#ja 仍可用
+  addEventListener('hashchange',()=>{const k=location.hash.slice(1,3); if(L.includes(k)) apply(k);});
+  apply(lang);
+  const rows=["...##..","...##..","...#...","..###..",".#.##.#","...##..","...##..","...##..","..#..#.",".#....#","#.....#"];
+  const g=document.getElementById('mark').getContext('2d'); g.fillStyle='#052E16';
+  rows.forEach((r,y)=>[...r].forEach((c,x)=>{ if(c==='#'){g.beginPath();g.arc(14+(x+.5)*6.2,2+(y+.5)*6.2,2.7,0,7);g.fill();} }));
+})();
+</script>
 </body>
 </html>
