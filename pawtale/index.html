@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawtale – your pet's story, day by day</title>
+<meta name="description" content="Pawtale finds your pet in your photos, counts your days together and keeps a little diary on your phone. 從相簿找出毛孩、記下一起的天數。写真から、うちの子との毎日を。">
+<meta name="theme-color" content="#FFF6F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='280 200 500 720'%3E%3Cpath d='M318 872 L318 308 L338 238 Q352 200 380 226 L468 318 L706 318 L706 872 L512 758 Z' fill='%23FF6B47' stroke='%23FF6B47' stroke-width='44' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Shantell+Sans:wght@500;600&family=Klee+One:wght@600&family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Pawtale's own look: paper, tomato and ink, a yellow marker under the one number that matters,
+  and Earl (the dog-ear bookmark) peeking over the photo. The hero is the real home-screen widget.
+*/
+:root{
+  --paper:#FFF6F1; --card:#FFFFFF; --ink:#2A1A17; --muted:#6E5852; --line:#EFDCD3;
+  --tomato:#FF6B47; --button:#CC3A1F; --peach:#FBD3C6; --tint:#FFEBE0; --marker:#E8F76A;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --hand:"Shantell Sans",cursive;
+  --body:"Noto Sans TC",system-ui,sans-serif;
+}
+html[data-lang=en]{--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[data-lang=ja]{--hand:"Klee One",cursive;--body:"Zen Kaku Gothic New",system-ui,sans-serif}
+html[data-lang=zh]{--hand:"LXGW WenKai TC",cursive}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--button)}
+:focus-visible{outline:3px solid var(--button);outline-offset:3px;border-radius:8px}
+
+/* one language at a time */
+html[data-lang=zh] [lang]:not([lang|=zh]):not(html),
+html[data-lang=en] [lang]:not([lang|=en]):not(html),
+html[data-lang=ja] [lang]:not([lang|=ja]):not(html){display:none!important}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 var(--display);letter-spacing:-.01em}
+.brand svg{width:26px;height:auto}
+.langs{margin-left:auto;display:flex;gap:4px;background:var(--tint);border-radius:999px;padding:4px}
+.langs button{all:unset;cursor:pointer;min-width:44px;min-height:36px;padding:0 12px;display:grid;place-items:center;border-radius:999px;font:500 15px/1 var(--body);color:var(--muted);white-space:nowrap}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.langs button:focus-visible{outline:3px solid var(--button);outline-offset:2px}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+h1{font:800 clamp(42px,6.2vw,72px)/1.04 var(--display);letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+html[data-lang=zh] h1,html[data-lang=ja] h1{font-family:var(--body);font-weight:700;letter-spacing:0;line-height:1.18}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);margin:0 0 30px;max-width:30em;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.soon{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font:500 16px/1 var(--body)}
+.soon svg{width:18px;height:18px}
+.cta a{min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.note{font-size:14px;color:var(--muted);margin:16px 0 0}
+
+/* the widgets, drawn like the app draws them */
+.stage{position:relative;max-width:420px;justify-self:center;width:100%;padding-top:58px}
+.earl{position:absolute;top:0;left:22px;width:92px;z-index:2;transform:rotate(-6deg);filter:drop-shadow(0 2px 3px rgba(60,20,10,.18))}
+.earl .ear{transform-box:view-box;transform-origin:560px 340px;animation:wig 3.2s ease-in-out infinite}
+.earl .eyes{transform-box:view-box;transform-origin:510px 546px;animation:blink 3.2s infinite}
+@keyframes wig{0%,40%{transform:rotate(0)}46%{transform:rotate(-16deg)}54%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}66%{transform:rotate(4deg)}72%,100%{transform:rotate(0)}}
+@keyframes blink{0%,84%{transform:scaleY(1)}87%{transform:scaleY(.1)}90%,100%{transform:scaleY(1)}}
+.photo{position:relative;z-index:1;aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 2px 2px rgba(42,26,23,.06),0 28px 56px -28px rgba(140,50,25,.45)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(20,10,8,.62))}
+.photo .txt{position:absolute;left:26px;bottom:22px;z-index:1;color:#fff}
+.photo .day{font:800 clamp(40px,5vw,54px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.photo .with{font:700 17px/1.3 var(--body);margin-top:6px;opacity:.95}
+.count{margin-top:14px;background:var(--card);border-radius:26px;padding:14px 22px 14px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 0 rgba(42,26,23,.05),0 18px 36px -24px rgba(140,50,25,.35)}
+.count img{width:52px;height:52px;border-radius:50%}
+.count .n{font:800 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.count .l{font-size:13px;color:var(--muted);font-weight:700;margin-top:3px}
+.count .gap{flex:1}
+.count .bar{width:1px;height:34px;background:var(--line)}
+.count .cd{text-align:right}
+
+/* sections */
+section{padding:clamp(56px,8vw,104px) 0}
+h2{font:800 clamp(30px,3.8vw,44px)/1.12 var(--display);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+html[data-lang=zh] h2,html[data-lang=ja] h2{font-family:var(--body);font-weight:700;letter-spacing:0;line-height:1.3}
+.sub{color:var(--muted);margin:0 0 44px;max-width:34em;text-wrap:pretty}
+mark{background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marker) 92%,transparent 92%);color:inherit;padding:0 .08em}
+
+/* the diary: polaroids taped to the page */
+.diary{background:var(--tint)}
+.prints{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,28px);padding:8px 0 0}
+.print{position:relative;background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 1px 2px rgba(42,26,23,.08),0 14px 28px -18px rgba(140,50,25,.4)}
+.print:nth-child(1){transform:rotate(-3deg)} .print:nth-child(2){transform:rotate(2deg) translateY(14px)}
+.print:nth-child(3){transform:rotate(-1.5deg)} .print:nth-child(4){transform:rotate(3deg) translateY(10px)}
+.print img{aspect-ratio:1;height:auto;object-fit:cover;width:100%;border-radius:2px}
+.print::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:22px;margin-left:-32px;background:rgba(251,211,198,.85);transform:rotate(-4deg)}
+.print b{display:block;font:800 20px/1 var(--display);margin:12px 4px 4px;font-variant-numeric:tabular-nums}
+.print span{display:block;font:600 16px/1.35 var(--hand);color:var(--muted);margin:0 4px}
+
+/* how it works */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px;margin:0;padding:0;list-style:none}
+.facts li{padding-top:22px;border-top:2px dashed var(--peach)}
+.facts h3{font:700 21px/1.35 var(--body);margin:0 0 6px}
+html[data-lang=en] .facts h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em}
+.facts p{margin:0;color:var(--muted);text-wrap:pretty}
+
+/* privacy promise */
+.promise{background:var(--tomato);color:#fff}
+.promise .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.promise svg{width:clamp(84px,10vw,120px);height:auto}
+.promise h2{color:#fff}
+.promise p{margin:0;max-width:34em;color:#fff;opacity:.94}
+.promise a{color:#fff}
+
+footer{padding:40px 0 48px;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .prints{grid-template-columns:repeat(2,1fr);gap:28px 18px}
+  .facts{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .langs button{padding:0 9px;font-size:14px;min-width:40px}
+  .count{padding:12px 16px 12px 12px;gap:10px} .count img{width:44px;height:44px} .count .n{font-size:24px}
+  .promise .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.earl .ear,.earl .eyes{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="280 200 500 720" aria-hidden="true"><path d="M318 872 L318 308 L338 238 Q352 200 380 226 L468 318 L706 318 L706 872 L512 758 Z" fill="#FF6B47" stroke="#FF6B47" stroke-width="44" stroke-linejoin="round"/></svg>Pawtale</a>
+    <nav class="langs" aria-label="Language">
+      <button type="button" data-set="en">EN</button>
+      <button type="button" data-set="zh">中文</button>
+      <button type="button" data-set="ja">日本語</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span lang="en">Every day with them, kept.</span><span lang="zh-Hant">和牠的每一天，<br>都幫你留著。</span><span lang="ja">この子との毎日を、<br>ちゃんと残す。</span></h1>
+      <p class="lead">
+        <span lang="en">Pawtale finds your pet in the photos you already take, counts the days you've had together and keeps a little diary of them. Everything happens on your phone.</span>
+        <span lang="zh-Hant">Pawtale 會從你平常拍的照片裡找出你家毛孩，記下你們一起過了幾天，整理成一本小日記。全部在手機上完成。</span>
+        <span lang="ja">いつも撮っている写真から、うちの子を見つけて、いっしょに過ごした日数を数え、小さな日記にまとめます。すべてスマホの中で。</span>
+      </p>
+      <div class="cta">
+        <span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF6B47" d="M4 2.6v18.8c0 .5.5.8.9.6l16-9.4c.4-.2.4-.8 0-1L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
+          <span lang="en">Coming soon to Google Play</span><span lang="zh-Hant">即將在 Google Play 推出</span><span lang="ja">Google Play で近日公開</span></span>
+        <a href="mailto:hsuderpy@gmail.com?subject=Pawtale"><span lang="en">Tell me when it's out</span><span lang="zh-Hant">上架時通知我</span><span lang="ja">公開時に知らせてほしい</span></a>
+      </div>
+      <p class="note"><span lang="en">For cats and dogs (and other pets, with a little help). Android first.</span><span lang="zh-Hant">貓狗都能自動辨識，其他寵物也能記錄。先出 Android 版。</span><span lang="ja">犬と猫を自動で見つけます（ほかの動物も記録できます）。まずは Android 版から。</span></p>
+    </div>
+
+    <div class="stage" role="img" aria-label="Pawtale home-screen widgets: a photo of Doudou, Day 895, and a countdown to Day 900">
+      <svg class="earl" viewBox="280 200 500 720" aria-hidden="true"><g transform="translate(-10 -28)">
+        <path d="M318 900 L318 336 L338 266 Q352 228 380 254 L468 346 L706 346 L706 900 L512 786 Z" fill="#FF6B47" stroke="#FF6B47" stroke-width="44" stroke-linejoin="round"/>
+        <g class="ear"><path d="M556 340 L700 334 L744 474 Z" fill="#FF6B47" stroke="#FF6B47" stroke-width="56" stroke-linejoin="round"/><path d="M584 358 L690 354 L718 448 Z" fill="#FFD9C4" stroke="#FFD9C4" stroke-width="26" stroke-linejoin="round"/></g>
+        <g class="eyes" fill="#fff"><ellipse cx="432" cy="546" rx="30" ry="40"/><ellipse cx="588" cy="546" rx="30" ry="40"/></g>
+        <path d="M478 612 Q510 600 542 612 Q536 642 510 652 Q484 642 478 612 Z" fill="#fff"/>
+      </g></svg>
+      <div class="photo">
+        <img src="img/bench.webp" width="720" height="720" alt="">
+        <div class="txt">
+          <div class="day"><span lang="en">Day 895</span><span lang="zh-Hant">第 895 天</span><span lang="ja">895 日目</span></div>
+          <div class="with"><span lang="en">with Doudou</span><span lang="zh-Hant">和鬥鬥一起</span><span lang="ja">ドウドウといっしょ</span></div>
+        </div>
+      </div>
+      <div class="count">
+        <img src="img/avatar.webp" width="160" height="160" alt="">
+        <div><div class="n">895</div><div class="l"><span lang="en">days</span><span lang="zh-Hant">天</span><span lang="ja">日</span></div></div>
+        <div class="gap"></div>
+        <div class="bar"></div>
+        <div class="cd"><div class="n"><span lang="en">5 days</span><span lang="zh-Hant">5 天</span><span lang="ja">あと5日</span></div><div class="l"><span lang="en">until Day 900</span><span lang="zh-Hant">後是第 900 天</span><span lang="ja">900日目まで</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="diary">
+  <div class="wrap">
+    <h2><span lang="en">A page for every day</span><span lang="zh-Hant">每一天都有一頁</span><span lang="ja">一日ごとに、一ページ</span></h2>
+    <p class="sub"><span lang="en">The first day, Day 100, their birthday. Pawtale marks the days worth remembering, shows the countdown to the next one and brings back <mark>this day last year</mark>.</span><span lang="zh-Hant">到家第一天、第 100 天、牠的生日。Pawtale 會標出值得記住的日子、倒數下一個，還會帶你回到<mark>去年的今天</mark>。</span><span lang="ja">家に来た日、100 日目、誕生日。記念日に印をつけて、次の記念日までカウントダウンし、<mark>去年の今日</mark>も見せてくれます。</span></p>
+    <div class="prints">
+      <figure class="print" style="margin:0"><img src="img/cafe.webp" width="720" height="720" alt="" loading="lazy"><b><span lang="en">Day 1</span><span lang="zh-Hant">第 1 天</span><span lang="ja">1 日目</span></b><span lang="en">Came home. Sniffed everything.</span><span lang="zh-Hant">來到家裡，到處聞。</span><span lang="ja">おうちに来た。ぜんぶ嗅いだ。</span></figure>
+      <figure class="print" style="margin:0"><img src="img/bed.webp" width="720" height="720" alt="" loading="lazy"><b><span lang="en">Day 100</span><span lang="zh-Hant">第 100 天</span><span lang="ja">100 日目</span></b><span lang="en">Claimed the bed.</span><span lang="zh-Hant">床是牠的了。</span><span lang="ja">ベッドを占領。</span></figure>
+      <figure class="print" style="margin:0"><img src="img/cone.webp" width="720" height="720" alt="" loading="lazy"><b><span lang="en">Day 365</span><span lang="zh-Hant">第 365 天</span><span lang="ja">365 日目</span></b><span lang="en">Vet day. Very brave.</span><span lang="zh-Hant">看醫生，很勇敢。</span><span lang="ja">病院の日。えらかった。</span></figure>
+      <figure class="print" style="margin:0"><img src="img/bench.webp" width="720" height="720" alt="" loading="lazy"><b><span lang="en">Day 895</span><span lang="zh-Hant">第 895 天</span><span lang="ja">895 日目</span></b><span lang="en">Park bench, tongue out.</span><span lang="zh-Hant">公園長椅，舌頭吐出來。</span><span lang="ja">公園のベンチで、ベロ出し。</span></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span lang="en">How it works</span><span lang="zh-Hant">怎麼運作</span><span lang="ja">しくみ</span></h2>
+    <p class="sub"><span lang="en">Add your pet with one or two photos. That's the only setup.</span><span lang="zh-Hant">用一兩張照片登錄你的寵物，設定就這樣。</span><span lang="ja">写真を 1〜2 枚えらんで登録するだけ。</span></p>
+    <ul class="facts">
+      <li><h3><span lang="en">It finds the photos for you</span><span lang="zh-Hant">自己找照片</span><span lang="ja">写真は自動で見つかる</span></h3>
+        <p><span lang="en">Pawtale looks through your library for your cat or dog and files them by day. New photos show up a few minutes after you take them.</span><span lang="zh-Hant">Pawtale 會在相簿裡找出你的貓狗照片，按日期排好。新拍的照片，幾分鐘後就會出現。</span><span lang="ja">ライブラリから犬や猫の写真を探して、日付ごとに並べます。新しく撮った写真も数分で入ります。</span></p></li>
+      <li><h3><span lang="en">The days, counted for you</span><span lang="zh-Hant">天數幫你算好</span><span lang="ja">日数は自動で</span></h3>
+        <p><span lang="en">Day 895 together, 2 years 11 months old, 5 days until Day 900. Gotcha day and birthday, both counted.</span><span lang="zh-Hant">在一起第 895 天、2 歲 11 個月、還有 5 天到第 900 天。到家日和生日都會算。</span><span lang="ja">いっしょに 895 日目、2 歳 11 か月、900 日目まであと 5 日。うちに来た日も誕生日も数えます。</span></p></li>
+      <li><h3><span lang="en">One line a day</span><span lang="zh-Hant">一天一句話</span><span lang="ja">一日ひとこと</span></h3>
+        <p><span lang="en">Write what they did today, even on days with no photo. It's kept in a handwritten-style font.</span><span lang="zh-Hant">寫下牠今天做了什麼，沒拍照的日子也可以寫，用手寫字體留下來。</span><span lang="ja">今日あったことをひとこと。写真がない日も書けて、手書き風の文字で残ります。</span></p></li>
+      <li><h3><span lang="en">On your home screen</span><span lang="zh-Hant">放在桌面上</span><span lang="ja">ホーム画面に</span></h3>
+        <p><span lang="en">Widgets show today's photo and your day count, one pet per widget. Pick the latest photo, or let today's photos take turns.</span><span lang="zh-Hant">小工具顯示今天的照片和天數，每個小工具放一隻。可以只放最新一張，或讓今天的照片輪流出現。</span><span lang="ja">ウィジェットに今日の写真と日数を表示。1 つにつき 1 匹、最新の 1 枚か、今日の写真を順番に表示できます。</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="wrap">
+    <svg viewBox="280 200 500 720" aria-hidden="true"><g transform="translate(-10 -28)">
+      <path d="M318 900 L318 336 L338 266 Q352 228 380 254 L468 346 L706 346 L706 900 L512 786 Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+      <path d="M556 340 L700 334 L744 474 Z" fill="#fff" stroke="#fff" stroke-width="56" stroke-linejoin="round"/><path d="M584 358 L690 354 L718 448 Z" fill="#F4C3B3" stroke="#F4C3B3" stroke-width="26" stroke-linejoin="round"/>
+      <path d="M402 552 Q432 522 462 552 M558 552 Q588 522 618 552" fill="none" stroke="#E9472A" stroke-width="22" stroke-linecap="round"/>
+      <path d="M478 612 Q510 600 542 612 Q536 642 510 652 Q484 642 478 612 Z" fill="#E9472A"/>
+    </g></svg>
+    <div>
+      <h2><span lang="en">Your photos stay on your phone</span><span lang="zh-Hant">照片只留在你的手機</span><span lang="ja">写真はスマホの中だけ</span></h2>
+      <p><span lang="en">Recognition runs on the phone itself. No account, no uploads, no ads. <a href="privacy.html">Privacy policy</a></span><span lang="zh-Hant">辨識在手機上完成。沒有帳號、不上傳、沒有廣告。<a href="privacy.html">隱私權政策</a></span><span lang="ja">認識はスマホの中で行います。アカウントなし、アップロードなし、広告なし。<a href="privacy.html">プライバシーポリシー</a></span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html"><span lang="en">Privacy policy</span><span lang="zh-Hant">隱私權政策</span><span lang="ja">プライバシーポリシー</span></a>
+    <a href="mailto:hsuderpy@gmail.com"><span lang="en">Contact</span><span lang="zh-Hant">聯絡我們</span><span lang="ja">お問い合わせ</span></a>
+    <a href="../">Derpy Studio</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const L = ['en','zh','ja'], HL = {en:'en', zh:'zh-Hant-TW', ja:'ja'};
+  const st = { get(){ try{return localStorage.getItem('lang')}catch(e){return null} }, set(v){ try{localStorage.setItem('lang',v)}catch(e){} } };
+  const q = new URLSearchParams(location.search).get('lang'), nav = (navigator.language||'en').slice(0,2);
+  let lang = L.includes(q) ? q : (st.get() || (L.includes(nav) ? nav : 'en'));
+  if (!L.includes(lang)) lang = 'en';
+  function apply(l){
+    st.set(l); document.documentElement.dataset.lang = l; document.documentElement.lang = HL[l];
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+  }
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => apply(b.dataset.set)));
+  apply(lang);
+})();
+</script>
+</body>
+</html>
